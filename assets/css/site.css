@@ -180,62 +180,61 @@ main:focus{outline:none}
 }
 html.menu-open{overflow:hidden}
 
-/* ---------- home hero ----------
-   desktop ≥900: full-width masthead; text column 35% / artwork column 65%, artwork flush right and sized by
-   the viewport height. tablet 600–899: one-line masthead, stacked. phone <600: two-line masthead, stacked. */
-.hero{padding-block:clamp(6px,1.2vw,18px) clamp(72px,8vw,120px)}
-.hero__grid{container-type:inline-size;display:grid;grid-template-columns:minmax(0,35fr) minmax(0,65fr);column-gap:clamp(32px,4vw,72px);grid-template-areas:"mast mast" "ident work" "tag work" "act work" "note work" "meta work";grid-template-rows:auto auto auto auto auto 1fr}
-.masthead{grid-area:mast;font-family:var(--serif);font-weight:300;font-size:calc(100cqi / 8.2);line-height:.84;letter-spacing:-.005em;margin:0 0 clamp(14px,1.6vw,24px) -.045em;white-space:nowrap}
-.masthead span{display:inline-block}
-.hero__identity{grid-area:ident;font-size:clamp(1rem,1.25vw,1.2rem);line-height:1.5;margin:0;padding-top:4px}
-.hero__by{display:block}
-.hero__tagline{grid-area:tag;font-family:var(--serif);font-weight:350;font-size:clamp(2rem,3.3vw,3.4rem);line-height:1.08;margin:clamp(40px,11vh,136px) 0 36px}
-.hero__tagline span{display:block}
-/* The buttons fill the column rather than shrink-wrapping their labels, so the left side
-   of the hero reads as a single measured column against the artwork. */
-.hero__actions{grid-area:act;display:grid;gap:12px;width:100%;max-width:23rem}
-/* The artwork is tall, so the column beside it used to run out of content well before the
-   bottom. The note and the facts carry it down to meet the foot of the painting. */
-.hero__note{grid-area:note;max-width:34ch;margin:clamp(28px,3.4vh,44px) 0 0;color:var(--taupe);
-  font-size:.9375rem;line-height:1.65}
-.hero__meta{grid-area:meta;align-self:end;display:grid;gap:14px;margin:clamp(28px,4vh,56px) 0 0;max-width:23rem;
-  border-top:1px solid var(--rule);padding-top:20px}
-.hero__meta div{display:grid;gap:2px}
-.hero__meta dt{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--taupe)}
-.hero__meta dd{margin:0;font-size:.9375rem;line-height:1.45}
-.hero__work{grid-area:work;justify-self:end;align-self:start;width:fit-content;max-width:100%;margin:calc(-1 * clamp(10px,1.1vw,16px)) 0 0}
-.hero__hang{display:block}
-.hero__hang img{width:min(calc((100cqi - clamp(32px,4vw,72px)) * .65),calc(clamp(520px,100svh - 12vw,940px) * var(--r)));height:auto;aspect-ratio:var(--r)}
+/* Home. The three uncropped photographs share a single baseline. */
+.hero{padding-block:clamp(8px,1.3vw,20px) clamp(60px,6vw,96px)}
+.hero__grid{container-type:inline-size}
+.masthead{font-weight:300;font-size:calc(100cqi / 8.3);line-height:.95;letter-spacing:-.005em;white-space:nowrap;text-align:center;margin:0 0 clamp(22px,2.8vw,44px)}
+.site-header__signature{position:absolute;left:var(--gutter);font:italic 400 clamp(1rem,1.45vw,1.35rem)/1.2 var(--serif);transition:opacity .3s var(--ease);display:none}
+.js .site-header__signature{display:block;pointer-events:none}
+.js .show-mark .site-header__signature{opacity:0}
+.spotlight{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.12fr);align-items:center;gap:clamp(28px,4.3vw,68px)}
+.spotlight__intro{padding-block:12px}
+.studio-kicker{display:flex;align-items:center;gap:14px;font:500 .75rem/1.4 var(--sans);letter-spacing:.17em;text-transform:uppercase;color:var(--brass);margin:0}
+.studio-kicker::before{content:"";display:block;width:32px;height:1px;background:var(--brass-line)}
+.spotlight__title{font-size:clamp(5rem,8.2vw,8rem);line-height:1.06;margin:clamp(14px,1.4vw,22px) 0 20px -.04em}
+.spotlight__copy{font-size:clamp(1rem,1.35vw,1.22rem);line-height:1.56;max-width:32ch;color:var(--ink-2);margin:0 0 clamp(24px,2.6vw,40px);text-wrap:pretty}
+.spotlight__actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px clamp(20px,2.2vw,36px)}
+.spotlight__photos{display:grid;--seam:clamp(7px,1vw,16px);gap:var(--seam);grid-template-columns:minmax(0,calc((100% - var(--seam)) * 2 / 3 + var(--seam) / 3)) minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr))}
+.spotlight__photo{display:block;position:relative;transition:box-shadow .4s var(--ease),transform .4s var(--ease)}
+.spotlight__photo:first-child{grid-row:1 / 3}
+.spotlight__photo img{width:100%;height:auto;aspect-ratio:1}
+.spotlight__photo:hover,.spotlight__photo:focus-visible{transform:translateY(-3px);box-shadow:var(--hang-lift)}
+.hero__foot{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;margin-top:clamp(24px,2.8vw,42px);padding-top:20px;border-top:1px solid var(--rule)}
+.hero__foot p{margin:0;font-size:clamp(.95rem,1.25vw,1.15rem);color:var(--taupe)}
+.hero__foot a{display:inline-flex;align-items:center;gap:10px}
+.hero__foot .icon{width:16px;height:16px}
 @media (prefers-reduced-motion:no-preference){
-  .js .masthead{animation:rise 1.1s var(--ease) both}
-  /* A plain fade. This deliberately does NOT wipe: a clip-path that travels down the
-     artwork is indistinguishable from a photograph downloading badly, and reads as a
-     fault rather than as polish. */
-  .js .hero__hang{animation:appear .8s .1s var(--ease) both}
+  .js .masthead{animation:rise .65s var(--ease) both}
+  .js .spotlight__photos{animation:appear .6s var(--ease) both}
 }
-@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes appear{from{opacity:0}to{opacity:1}}
-@media (min-width:600px) and (max-width:899px){
-  .hero__grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:32px;grid-template-areas:"mast mast" "ident ident" "work work" "tag act" "note note" "meta meta";grid-template-rows:none}
-  .hero__meta{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none;gap:20px;margin-top:clamp(28px,4vw,44px)}
-  .hero__work{margin-top:22px}
-  .hero__hang img{width:min(100cqi,calc(min(62svh,760px) * var(--r)))}
-  .hero__tagline{margin:52px 0 0;font-size:clamp(2rem,5vw,2.6rem)}
-  .hero__actions{align-self:end;width:auto}
+@media (min-width:760px) and (max-width:1000px){
+  .spotlight{grid-template-columns:minmax(0,1fr) minmax(0,1.72fr)}
+  .spotlight__title{font-size:4.5rem;margin-block:10px 14px}
+  .spotlight__actions .btn{padding-inline:15px}
+  .spotlight__actions{gap:6px 14px}
 }
-@media (max-width:599px){
-  .hero__grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"mast" "ident" "work" "tag" "act" "note" "meta";grid-template-rows:none}
-  .hero__meta{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:32px}
-  .masthead{font-size:calc(100cqi / 4.05);white-space:normal;line-height:.86;margin-bottom:14px}
-  .masthead span{display:block}
-  .hero__identity{font-size:.9375rem}
-  .hero__work{justify-self:stretch;width:auto;margin-top:22px}
-  .hero__hang{display:flex;justify-content:flex-end}
-  .hero__hang img{width:min(100cqi,calc(60svh * var(--r)))}
-  .hero__work .wall-label{width:auto;min-width:0;align-items:flex-end;text-align:right}
-  .hero__tagline{margin:44px 0 28px;font-size:clamp(2.1rem,10.4vw,2.6rem)}
-  .hero__actions{width:auto}
+@media (max-width:759px){
+  .spotlight{grid-template-columns:minmax(0,1fr);gap:24px}
+  .spotlight__photos{grid-row:1}
+  .spotlight__intro{padding:0;display:grid;grid-template-columns:1fr auto;grid-template-areas:"kicker kicker" "title actions" "body body";align-items:center;gap:8px 14px}
+  .spotlight__intro .studio-kicker{grid-area:kicker;font-size:.6875rem;gap:10px}
+  .spotlight__title{grid-area:title;font-size:clamp(3.5rem,14vw,5rem);margin:0}
+  .spotlight__copy{grid-area:body;margin:4px 0 0;max-width:44ch}
+  .spotlight__actions{grid-area:actions}
+  .spotlight__actions .btn{min-height:46px;padding:10px 17px;font-size:.75rem}
+  .spotlight__actions .link{display:none}
+  .hero__foot{display:grid;gap:4px;margin-top:24px;padding-top:16px}
+  .hero__foot a{min-height:44px;justify-self:start}
 }
+@media (max-width:540px){
+  .spotlight__photos{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto}
+  .spotlight__photo:first-child{grid-column:1 / -1;grid-row:auto}
+  .masthead{margin-bottom:18px}
+  .site-header__signature{font-size:1rem}
+}
+@media (max-width:379px){.site-header__signature{font-size:.9rem}}
 
 /* reveal (JS adds .will-reveal only to artworks that start below the fold) — opacity
    only, for the reason given above: nothing here may travel down a painting. */
@@ -533,12 +532,7 @@ html.menu-open{overflow:hidden}
 
 /* collection — a gallery wall in two staggered columns */
 .collection{padding-bottom:var(--section)}
-.filters{margin-bottom:clamp(56px,7vw,112px)}
-.filters ul{display:flex;flex-wrap:wrap;column-gap:clamp(20px,2.6vw,36px)}
-.filters a{display:inline-flex;align-items:center;gap:.4em;min-height:44px;text-decoration:none;font-size:.9375rem;color:var(--taupe);text-underline-offset:.45em}
-.filters a:hover{color:var(--ink)}
-.filters a[aria-current="page"]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--ink)}
-.filters__count{font-size:.6875rem;font-variant-numeric:tabular-nums;color:var(--taupe);align-self:flex-start;margin-top:.9em}
+
 .card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(48px,9vw,160px);row-gap:clamp(80px,9vw,150px);align-items:start}
 .card:nth-child(even of :not([hidden])){margin-top:clamp(0px,10vw,180px)}
 .card[hidden]{display:none}
@@ -919,6 +913,118 @@ html.menu-open{overflow:hidden}
   .float-enquire{font-size:.875rem}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Make room for the wordmark and retain the full set of links in the menu. */
+@media (max-width:540px){
+  .site-header__actions .icon-btn--tt,.site-header__actions .icon-btn--yt{display:none}
+  .site-header__actions .icon-btn,.site-header__actions .menu-btn{width:clamp(32px,10vw,44px)}
+  .site-header__actions .menu-btn span{left:20%;right:20%}
+}
+@media (max-width:359px){.site-header__actions .icon-btn--email{display:none}}
+
+@media (min-width:1024px) and (max-width:1120px){
+  .site-header__bar{gap:14px}
+  .site-nav ul{gap:16px}
+  .site-nav a{font-size:.875rem;white-space:nowrap}
+  .site-header__actions{margin-left:4px}
+}
+
+/* Use the real category URLs. Each page remains useful without JavaScript. */
+.page-collection .page-head{padding-block:clamp(20px,2.8vw,40px) clamp(24px,3vw,44px)}
+.page-collection .crumbs{margin-bottom:clamp(18px,2vw,28px)}
+.page-collection h1{font-size:clamp(2.4rem,5.5vw,5rem);overflow-wrap:anywhere}
+.page-collection .page-head__lead{max-width:65ch;margin-top:16px;color:var(--ink-2)}
+.page-collection .filters{border-block:1px solid var(--rule);margin-bottom:clamp(32px,3.6vw,56px);padding-block:4px}
+.filters ul{display:flex;gap:0 clamp(20px,3.2vw,48px);flex-wrap:wrap}
+.filters a{display:inline-flex;align-items:center;gap:.45em;min-height:46px;text-decoration:none;font-size:.9375rem;color:var(--taupe);white-space:nowrap}
+.filters a:hover,.filters a[aria-current="page"]{color:var(--ink);text-decoration:underline;text-underline-offset:.45em;text-decoration-thickness:1px}
+.filters a[aria-current="page"]{font-weight:600}
+.filters .filters__count{font-size:.72rem;align-self:flex-start;margin-top:.8rem;line-height:1;color:var(--brass)}
+.page-collection .card-grid{column-gap:clamp(28px,4vw,60px);row-gap:clamp(48px,5.5vw,84px)}
+.page-collection .card:nth-child(even of :not([hidden])){margin-top:0}
+.page-collection .card__label{margin-top:20px}
+.page-collection .card__price:empty{display:none}
+@media(min-width:1000px){
+  .page-collection .card-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .page-collection .card__wall{height:min(31vw,465px)}
+}
+@media(max-width:759px){
+  .page-collection .filters ul{column-gap:18px}
+  .page-collection .filters a{font-size:.9rem;min-height:42px}
+  .page-collection .card__title{padding:0}
+  .page-collection .card__label{margin-top:18px}
+}
+@media(max-width:599px){
+  .page-collection .card__wall img{width:100%}
+  .page-collection .page-head__lead{font-size:1rem}
+}
+
+/* Tide. A square stage for full photographs and two portrait films. */
+@media screen{
+  .page-tide .painting{padding-bottom:clamp(64px,7vw,112px)}
+  .page-tide .painting__grid{grid-template-columns:minmax(0,1.35fr) minmax(320px,1fr);gap:clamp(44px,6.4vw,100px);max-width:1230px;margin-inline:auto}
+  .tide-gallery{min-width:0;width:min(100%,clamp(460px,100svh - 300px,700px));margin-inline:auto}
+  .tide-track{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+  .tide-track::-webkit-scrollbar{display:none}
+  .tide-slide{min-width:0;flex:0 0 100%;margin:0;scroll-snap-align:start;position:relative;scroll-margin-top:calc(var(--header-h) + 16px)}
+  .tide-slide .gallery__zoom,.tide-slide video{display:block;position:relative;width:100%;aspect-ratio:1;background:var(--plaster);height:auto;object-fit:contain}
+  .tide-slide .gallery__zoom img{width:100%;height:100%;object-fit:contain}
+  .tide-slide .gallery__zoom:focus-visible,.tide-slide video:focus-visible{outline-offset:-4px}
+  .tide-zoom{position:absolute;bottom:14px;right:14px;width:40px;height:40px;background:var(--ivory);color:var(--ink);display:grid;place-items:center;border-radius:50%;transition:transform .3s var(--ease)}
+  .gallery__zoom:hover .tide-zoom{transform:scale(1.08)}
+  .tide-slide .vh{top:0;left:0;margin:0}
+  .tide-slide figcaption{font-size:.94rem;color:var(--taupe);line-height:1.45;margin:15px 0 0}
+  .tide-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px 0 10px}
+  .tide-toolbar p{margin:0;font-size:.94rem;color:var(--taupe);line-height:1.3;text-wrap:pretty}
+  .tide-arrows{display:flex;align-items:center;gap:4px;margin-right:-10px}
+  .tide-arrows span{font:500 .8rem/1 var(--sans);font-variant-numeric:tabular-nums;min-width:3.5em;text-align:center;white-space:nowrap}
+  .tide-arrows button:hover{color:var(--brass)}
+  .tide-thumbs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(7px,1vw,14px);margin:2px}
+  .tide-thumbs a{position:relative;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;aspect-ratio:1;outline:1px solid transparent;outline-offset:2px}
+  .tide-thumbs a:hover{outline-color:var(--line)}
+  .tide-thumbs a[aria-current="true"]{outline-color:var(--ink)}
+  .tide-thumbs a:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+  .tide-thumbs img{width:100%;height:auto}
+  .tide-play{position:absolute;display:grid;place-items:center;width:clamp(24px,3vw,36px);aspect-ratio:1;border-radius:50%;background:rgba(34,30,26,.8);color:#fff}
+  .tide-play svg{width:48%;margin-left:2px}
+  .page-tide .lot{max-width:30rem}
+  .page-tide .lot__title{font-size:clamp(4rem,6.3vw,6.25rem);margin:14px 0 10px}
+  .page-tide .lot__artist{margin-bottom:24px}
+  .page-tide .lot__desc{font-size:clamp(1.02rem,1.27vw,1.14rem);color:var(--ink-2);line-height:1.6}
+  .page-tide .lot__specs{margin:24px 0 28px;gap:9px;padding:18px 0}
+  .page-tide .lot__specs div{grid-template-columns:minmax(6.2rem,1fr) 2fr}
+  .page-tide .lot__actions{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+  .page-tide .lot__actions .btn{width:100%}
+  .page-tide .lot__share{margin:0}
+  .page-tide .lot__ref{margin:18px 0 0}
+  .page-tide .customise__head{margin-bottom:20px}
+  .page-tide .customise__foot{margin-top:32px;justify-content:flex-start;gap:16px}
+  .page-tide .customise__foot .btn{font-size:.78rem;letter-spacing:.08em}
+  @media(max-width:959px){
+    .page-tide .painting__grid{grid-template-columns:minmax(0,1fr);gap:34px;max-width:600px}
+    .page-tide .lot{max-width:none}
+    .tide-gallery{width:100%}
+    .page-tide .lot__artist{margin-bottom:18px}
+  }
+  @media(max-width:540px){
+    .tide-toolbar p{font-size:.86rem}
+    .tide-arrows{gap:0}
+    .page-tide .crumbs{font-size:.82rem}
+    .tide-arrows span{min-width:2.6em}
+    .page-tide .customise__foot .btn{padding-inline:12px}
+    .page-tide .lot__title{font-size:3.65rem}
+    .page-tide .lot__actions .btn{font-size:.785rem;letter-spacing:.07em}
+  }
+  @media(max-width:359px){
+    .page-tide .lot__actions .btn{padding-inline:10px}
+    .tide-toolbar p{font-size:.8rem}
+  }
+}
+@media print{
+  .tide-slide:not(:first-child),.tide-toolbar,.tide-thumbs,.tide-zoom,.tide-slide figcaption{display:none!important}
+  .tide-slide{margin:0}
+  .tide-slide img{max-height:100mm;width:auto;margin:auto}
+}
 
 /* ---------- print: an artwork page prints as a gallery tear sheet ---------- */
 @media print{
